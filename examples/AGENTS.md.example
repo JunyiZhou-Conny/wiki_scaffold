@@ -1,0 +1,80 @@
+# AGENTS.md — <project name> (copy to consumer repo root)
+
+Replace all `<…>` placeholders. Delete this header line.
+
+This is the **single source of truth for agents** working in this repo. Self-contained;
+link deeper docs where useful.
+
+## Project
+
+<One paragraph: what this repo does.>
+
+## Vault
+
+- **Obsidian vault root:** `docs/` (open this folder in Obsidian, not repo root)
+- **Scaffold version:** wiki-scaffold v0.1.0
+- **vault_domain:** `<ml-experiments | finance-sources | literature-sources>`
+- **Adapter spec:** copy of `VAULT-ADAPTER-SPEC.md` or link to wiki-scaffold tag
+
+## Hard rules
+
+- **Never `git commit` or `git push` unless the user explicitly asks.**
+- **Do not hand-edit** `docs/runs/` or `docs/sources/` — regenerate via engine.
+- **Do not web-search** for project knowledge — ground in local repo + vault.
+- <Add project-specific safety rules: envs, data access, submission boundaries.>
+
+## North-star metric
+
+<One sentence: how you judge "are we improving?">  
+<Table of headline + guardrail metrics if applicable.>
+
+## L0 artifacts (ground truth on disk)
+
+| Kind | Location |
+|---|---|
+| Run outputs | `<path/to/results/>` |
+| Raw sources | `docs/sources/raw/` |
+| Configs / specs | `<path/to/specs/>` |
+
+## Engine commands
+
+```bash
+<regenerate vault — e.g. ./hub vault>
+<ingest source — e.g. cursor skill /log-source>
+<distill concepts — e.g. /distill-concepts>
+```
+
+## Where things live
+
+| Path | Purpose |
+|---|---|
+| `docs/00-system/` | vault contract + domain profile |
+| `docs/runs/` | auto-generated run notes |
+| `docs/sources/` | auto-generated source notes |
+| `docs/concepts/` | auto-distilled concept notes |
+| `docs/maps/` | MOC dashboards |
+| `docs/framework.md` | long-form science/domain prose (optional) |
+| `<engine/package/>` | catalog + vault renderer |
+
+## Precedence (when guidance conflicts)
+
+1. Running engine / code behavior
+2. **This `AGENTS.md`**
+3. Long-form `docs/framework.md` (or equivalent)
+4. `docs/00-system/vault-contract.md`
+5. Auto-generated vault notes
+
+## Agent skills (recommended)
+
+| Skill | Trigger |
+|---|---|
+| `/regen-vault` | Run engine + validate adapter spec |
+| `/log-source` | PDF/URL → `sources/` note |
+| `/distill-concepts` | runs + framework → `concepts/` |
+| `/wiki-lint` | YAML, orphans, broken links |
+
+## Definition of done
+
+- Behavior change → update the **one canonical doc** that owns it
+- New runs → engine emits vault notes; never hand-patch `runs/`
+- Prefer `git mv` to `_archive/` over deleting tracked knowledge files
