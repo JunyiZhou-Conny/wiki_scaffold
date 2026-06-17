@@ -11,8 +11,8 @@ literature, …) gets its own repo with a copy of `docs/` grafted in, plus a pro
 1. **Preview the vault** — install [Obsidian](https://obsidian.md) (v1.12.4+), then
    *Open folder as vault* → choose this repo's `docs/` folder.
 2. **Adopt into a project** — follow [`SCAFFOLD.md`](SCAFFOLD.md).
-3. **Implement the adapter** — your engine writes `runs/`, `sources/`, and `concepts/` notes
-   per the spec; agents regenerate MOCs and distill concepts.
+3. **Implement the adapter** — your engine writes `runs/`, `sources/{kind}/`, and `concepts/`
+   notes per the spec; agents regenerate MOCs and distill concepts.
 
 ## What's in the box
 
@@ -31,4 +31,4 @@ scaffold's `00-system/` and maps pattern; engine lives in `speciesOT/hub/`.
 
 ## Version
 
-See [`CHANGELOG.md`](CHANGELOG.md). Current: **v0.1.0** (initial scaffold).
+See [`CHANGELOG.md`](CHANGELOG.md). Current: **v0.1.1** (sources subfolder layout).

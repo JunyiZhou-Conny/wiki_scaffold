@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.1 — 2026-06-17
+
+- **Sources subfolders** — ingest notes under `sources/{kind}/` (`discussions/`, `papers/`,
+  `articles/`, `courses/`) instead of flat `sources/`; L0 binaries stay in `sources/raw/`
+- New `source_kind: discussion` for Cursor chats and podcast distillates
+- [[Sources MOC]] Dataview tables include `folder` column; reference table by kind
+- Domain profiles, vault contract, adapter spec, `init-vault.sh`, and obsidian setup updated
+
 ## v0.1.0 — 2026-06-11
 
 Initial scaffold:

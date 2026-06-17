@@ -29,9 +29,16 @@ For project rules, metrics, and commands → read `AGENTS.md` (outranks this fil
 | `00-system/` | Contract, domain profiles, templates. Edit rarely. |
 | `runs/` | **AUTO-GENERATED** — experiment/backtest/pipeline runs. Never hand-edit. |
 | `sources/` | **AUTO-GENERATED** — papers, articles, learning material ingest. Never hand-edit. |
+| `sources/discussions/` | Chat / podcast distillates (`source_kind: discussion`) |
+| `sources/papers/` | Academic papers, preprints (`source_kind: paper`) |
+| `sources/articles/` | External articles (`source_kind: article`) |
+| `sources/courses/` | Course / lecture notes (`source_kind: course`) |
 | `concepts/` | **AUTO-GENERATED** (distilled by engine/agent). Do not hand-write unless freezing a note. |
 | `maps/` | MOC dashboards; structure stable, tables refresh from frontmatter. |
 | `sources/raw/` | L0 originals (PDFs, clips) — gitignore large binaries in consumer repos. |
+
+Source markdown notes must live in the subfolder that matches `source_kind` (see
+[[Sources MOC]]). Wikilinks to sources use the filename stem only, not the folder path.
 
 See the active domain profile in `00-system/domains/` (declared in `AGENTS.md` as
 `vault_domain`).

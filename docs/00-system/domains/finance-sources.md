@@ -6,21 +6,31 @@ Use for learning material, market notes, and reference ingest **before** you hav
 backtest outputs. When backtests exist, add `finance-backtests` profile or emit `type: run`
 notes with finance metrics.
 
-## Output folder
+## Output folders
 
-`docs/sources/` for ingested learning material  
-`docs/runs/` for backtests and strategy runs (when available)
+`sources/` for ingested learning material, organized by ingest type:
+
+| Subfolder | `source_kind` | Examples |
+|-----------|---------------|----------|
+| `sources/discussions/` | `discussion` | Cursor chats, podcast distillates |
+| `sources/papers/` | `paper` | Campbell ch.21, working papers |
+| `sources/articles/` | `article` | Blog posts, news write-ups |
+| `sources/courses/` | `course` | Lecture notes, MOOC exports |
+| `sources/raw/` | — | L0 PDFs, clips (not markdown notes) |
+
+`runs/` for backtests and strategy runs (when available)
 
 ## Filename convention
 
-- Sources: `2026-06-11-001-campbell-ch21-markets`
+- Sources: `{date}-{seq}-{slug}.md` under the subfolder matching `source_kind`
+  - e.g. `sources/discussions/2026-06-16-001-finance-discussion-macro-spacex-china-fx.md`
 - Runs: `2026-06-11-001-momentum-v3`
 
 ## Source frontmatter
 
 ```yaml
 type: source
-source_kind: paper              # paper | article | course | book | podcast
+source_kind: paper              # paper | article | course | book | podcast | discussion
 source_path: "sources/raw/campbell-ch21.pdf"
 authors: ["Campbell", "Lo", "MacKinlay"]
 year: 1997
@@ -52,7 +62,7 @@ tags:
 ## Ingest pipeline
 
 1. Drop PDF/URL reference in `sources/raw/` (gitignore large files if needed)
-2. Run `/log-source` skill → structured `sources/*.md`
+2. Run `/log-source` skill → structured note under `sources/{kind}/`
 3. Run `/distill-concepts` → `concepts/*.md` clustered by topic
 4. When backtests land, engine emits `runs/*.md` with `parent_id` lineage
 

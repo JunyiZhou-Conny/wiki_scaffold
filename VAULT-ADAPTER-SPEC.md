@@ -17,7 +17,7 @@ is the source of truth.
 | `type` (frontmatter) | Output folder | Description |
 |---|---|---|
 | `run` | `docs/runs/` | Experiment, backtest, pipeline execution |
-| `source` | `docs/sources/` | Paper, article, course note, external learning material |
+| `source` | `docs/sources/{kind}/` | Paper, article, course note, external learning material (see below) |
 | `concept` | `docs/concepts/` | Distilled atomic idea (auto-distilled from runs/sources/long-form docs) |
 | `moc` | `docs/maps/` | Map of Content dashboard (regenerated, structure stable) |
 
@@ -85,14 +85,27 @@ See also: [[Runs MOC]]
 
 ## Source records (`type: source`)
 
-**Filename:** `{id}.md` e.g. `2026-06-11-001-campbell-ch21`.
+**Path:** `docs/sources/{kind}/{id}.md` where `{kind}` matches `source_kind`:
+
+| Subfolder | `source_kind` | Examples |
+|-----------|---------------|----------|
+| `sources/discussions/` | `discussion` | Cursor chats, podcast distillates |
+| `sources/papers/` | `paper` | Academic papers, preprints |
+| `sources/articles/` | `article` | Blog posts, news write-ups |
+| `sources/courses/` | `course` | Lecture notes, MOOC exports |
+| `sources/raw/` | — | L0 PDFs, clips (not markdown notes) |
+
+**Filename:** `{id}.md` e.g. `2026-06-11-001-campbell-ch21` (chronological id + slug).
 
 ```yaml
-source_kind: paper                      # paper | article | course | book | note
+source_kind: paper                      # paper | article | course | book | podcast | discussion
 source_path: "sources/raw/campbell.pdf" # L0 path if local
 authors: []
 year: 2024
 ```
+
+Wikilinks to sources use the **filename stem only** (e.g. `[[2026-06-11-001-campbell-ch21]]`) so
+notes remain link-stable if subfolders change.
 
 **Required body sections:** Summary, Key claims, Methodology (if applicable), Related concepts.
 
@@ -144,6 +157,7 @@ Before committing regenerated vault notes:
 - [ ] `parent_id` resolves to an existing note or is omitted
 - [ ] Dataview queries on MOC pages return expected rows
 - [ ] No absolute-path image embeds in git-tracked notes
+- [ ] Source notes live under `sources/{kind}/` matching `source_kind`
 
 ## Domain profiles
 

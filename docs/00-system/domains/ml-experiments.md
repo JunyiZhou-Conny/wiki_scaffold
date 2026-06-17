@@ -61,6 +61,13 @@ speciesOT `./hub vault` → `speciesOT/hub/vault.py`
 
 When adopting scaffold, align output path to `runs/` and map `experiment_id` → `id`.
 
+## Related sources
+
+When logging papers or course notes that inform experiments, emit `type: source` notes under
+the matching subfolder (`sources/papers/`, `sources/courses/`, …). See
+[`literature-sources.md`](literature-sources.md) for paper frontmatter. Link runs to sources
+via `source_refs` or wikilinks in the run note body.
+
 ## L0 artifacts (not in vault)
 
 - Results directories (`results/`, `cellot/.../results/`)

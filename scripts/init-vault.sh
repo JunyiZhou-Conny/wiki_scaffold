@@ -31,7 +31,9 @@ if [[ -d "${DOCS_DST}" ]]; then
     cp -R "${DOCS_SRC}/00-system" "${DOCS_DST}/"
     cp -R "${DOCS_SRC}/maps" "${DOCS_DST}/"
     cp "${DOCS_SRC}/obsidian_setup.md" "${DOCS_DST}/"
-    mkdir -p "${DOCS_DST}/runs" "${DOCS_DST}/sources" "${DOCS_DST}/concepts" "${DOCS_DST}/sources/raw"
+    mkdir -p "${DOCS_DST}/runs" "${DOCS_DST}/sources/raw" "${DOCS_DST}/sources/discussions" \
+      "${DOCS_DST}/sources/papers" "${DOCS_DST}/sources/articles" "${DOCS_DST}/sources/courses" \
+      "${DOCS_DST}/concepts"
   else
     echo "Error: ${DOCS_DST} already exists. Use --force to merge system files, or remove docs/ first." >&2
     exit 1
@@ -42,7 +44,9 @@ else
 fi
 
 # Ensure auto-gen folders exist
-mkdir -p "${DOCS_DST}/runs" "${DOCS_DST}/sources" "${DOCS_DST}/concepts" "${DOCS_DST}/sources/raw"
+mkdir -p "${DOCS_DST}/runs" "${DOCS_DST}/sources/raw" "${DOCS_DST}/sources/discussions" \
+  "${DOCS_DST}/sources/papers" "${DOCS_DST}/sources/articles" "${DOCS_DST}/sources/courses" \
+  "${DOCS_DST}/concepts"
 
 # Copy adapter spec to project root if missing
 if [[ ! -f "${TARGET}/VAULT-ADAPTER-SPEC.md" ]]; then
@@ -60,5 +64,5 @@ echo ""
 echo "Done. Next steps:"
 echo "  1. Edit ${TARGET}/AGENTS.md"
 echo "  2. Open ${DOCS_DST} in Obsidian"
-echo "  3. Wire your engine to emit docs/runs/ and docs/sources/"
+echo "  3. Wire your engine to emit docs/runs/ and docs/sources/{kind}/"
 echo "  See ${SCAFFOLD_ROOT}/SCAFFOLD.md"

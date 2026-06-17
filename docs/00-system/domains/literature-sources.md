@@ -6,11 +6,13 @@ Use for academic papers, preprints, and technical reports across any field.
 
 ## Output folder
 
-`docs/sources/`
+`sources/papers/` for markdown ingest notes (see subfolder table in [[vault-contract]]).
+L0 PDFs go in `sources/raw/`.
 
 ## Filename convention
 
-`2026-06-11-001-author-slug-short-title`
+`{date}-{seq}-{author-slug-short-title}.md` under `sources/papers/`, e.g.
+`sources/papers/2026-06-11-001-vaswani-attention-is-all-you-need.md`
 
 ## Required frontmatter
 
@@ -53,7 +55,7 @@ Wikilinks to [[concept notes]] (auto-created by distill step).
 ## Ingest pipeline
 
 1. PDF → `sources/raw/`
-2. `/log-source` extracts text, writes structured markdown
+2. `/log-source` extracts text, writes structured markdown under `sources/papers/`
 3. `/distill-concepts` creates `concepts/` for methods and ideas
 4. Optional: link `type: run` notes that cite this source via `source_refs`
 

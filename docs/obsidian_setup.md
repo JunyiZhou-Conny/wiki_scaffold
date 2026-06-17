@@ -109,8 +109,27 @@ Merge conflicts in markdown are usually additive — keep both sides' knowledge,
 | `00-system/` | contract, domains, templates | scaffold upgrades |
 | `runs/` | auto-generated runs | engine |
 | `sources/` | auto-generated ingest | engine / `/log-source` |
+| `sources/{kind}/` | ingest by type (`discussions/`, `papers/`, …) | engine / `/log-source` |
 | `concepts/` | auto-distilled ideas | `/distill-concepts` |
 | `maps/` | MOC dashboards | scaffold + `/regen-mocs` |
 | `sources/raw/` | L0 PDFs (often gitignored) | you (drop files) |
 
 Start at [[Home MOC]].
+
+---
+
+## 8. Sources layout
+
+Ingest notes live under `sources/{kind}/`, not flat in `sources/`:
+
+| Folder | `source_kind` | Examples |
+|--------|---------------|----------|
+| `sources/discussions/` | `discussion` | Cursor conversations, podcast distillates |
+| `sources/papers/` | `paper` | Academic papers |
+| `sources/articles/` | `article` | External articles |
+| `sources/courses/` | `course` | Course notes |
+| `sources/raw/` | — | L0 PDFs, clips (not markdown) |
+
+Browse via [[Sources MOC]] (Dataview table includes a `folder` column). Classification by
+**ingest type** (folder) plus **topic tags** in frontmatter — not by topic subfolders, since
+one source often spans many topics.

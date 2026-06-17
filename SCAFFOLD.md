@@ -50,7 +50,7 @@ Your engine must:
 
 1. Discover L0 artifacts (run dirs, metrics CSVs, PDFs, …)
 2. Emit records matching the adapter spec (JSON or markdown)
-3. Write to `docs/runs/` and/or `docs/sources/`
+3. Write to `docs/runs/` and/or `docs/sources/{kind}/` (see adapter spec)
 4. Set `regenerate_cmd` in frontmatter so notes are self-describing
 
 **speciesOT reference:** `speciesOT/hub/vault.py` writes to `docs/experiments/` today —
@@ -71,7 +71,7 @@ Add Cursor skills (or Claude Code skills) in the **consumer repo**:
 |---|---|
 | `/regen-vault` | Run engine + validate against adapter spec |
 | `/distill-concepts` | Auto-create/update `concepts/` from runs + framework doc |
-| `/log-source` | Ingest PDF/URL → `sources/` note |
+| `/log-source` | Ingest PDF/URL → `sources/{kind}/` note |
 | `/wiki-lint` | YAML validation, orphan detection, broken wikilinks |
 
 Skills live in the consumer repo, not in wiki-scaffold — they call project-specific commands.

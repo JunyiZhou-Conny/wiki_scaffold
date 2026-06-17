@@ -50,7 +50,7 @@ link deeper docs where useful.
 |---|---|
 | `docs/00-system/` | vault contract + domain profile |
 | `docs/runs/` | auto-generated run notes |
-| `docs/sources/` | auto-generated source notes |
+| `docs/sources/` | auto-generated source notes (`sources/{kind}/` subfolders) |
 | `docs/concepts/` | auto-distilled concept notes |
 | `docs/maps/` | MOC dashboards |
 | `docs/framework.md` | long-form science/domain prose (optional) |
@@ -69,7 +69,7 @@ link deeper docs where useful.
 | Skill | Trigger |
 |---|---|
 | `/regen-vault` | Run engine + validate adapter spec |
-| `/log-source` | PDF/URL → `sources/` note |
+| `/log-source` | PDF/URL → `sources/{kind}/` note |
 | `/distill-concepts` | runs + framework → `concepts/` |
 | `/wiki-lint` | YAML, orphans, broken links |
 

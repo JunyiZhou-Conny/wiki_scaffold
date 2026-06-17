@@ -3,7 +3,7 @@ title:
 type: source
 status: done
 date: 
-source_kind: paper
+source_kind: paper              # paper | article | course | book | podcast | discussion
 source_path: ""
 authors: []
 year: 
